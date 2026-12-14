@@ -55,6 +55,12 @@
 
 <section>
   <h2>Entries</h2>
+  {% if entries %}
+  <div class="search">
+    <input type="search" id="entry-search" placeholder="Search your entries" aria-label="Search your entries" autocomplete="off">
+    <p class="hint" id="search-count" aria-live="polite">{{ entries|length }} entr{{ 'y' if entries|length == 1 else 'ies' }}</p>
+  </div>
+  {% endif %}
   {% for e in entries %}
   <article class="entry">
     <div class="meta">
@@ -72,4 +78,5 @@
   {% endfor %}
 </section>
 {% endblock %}
-{% block scripts %}<script src="{{ url_for('static', filename='journal.js') }}"></script>{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='journal.js') }}"></script>
+<script src="{{ url_for('static', filename='search.js') }}"></script>{% endblock %}

@@ -49,3 +49,8 @@ pre.summary { white-space: pre-wrap; font: inherit; }
 .record.on .dot { animation: pulse 1.2s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: .25; } }
 @media (prefers-reduced-motion: reduce) { .record.on .dot { animation: none; } }
+
+/* Entry search */
+.entry[hidden] { display: none; }
+.search { margin: 0 0 1rem; }
+.search input[type="search"] { width: 100%; box-sizing: border-box; }

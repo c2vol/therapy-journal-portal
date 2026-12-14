@@ -32,6 +32,13 @@ For better accuracy at the cost of speed, start the app with
 
 To run the tests: `pip install pytest && pytest`.
 
+### Starting automatically (Mac)
+
+Run `bash autostart/install.sh` once and the journal starts when you log in
+and restarts if it crashes. Add `--phone` to also serve it to your phone. Undo
+with `bash autostart/uninstall.sh`. You'll still enter your password after
+every restart; that's by design. Logs are in `~/Library/Logs/therapy-journal`.
+
 ### Using it on your phone (home Wi-Fi)
 
 Start it with `.venv/bin/python app.py --phone` instead. It prints an address

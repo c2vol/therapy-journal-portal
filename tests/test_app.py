@@ -212,3 +212,18 @@ def test_keepalive_resets_idle_lock(setup, monkeypatch):
     assert setup.client.get("/").status_code == 200  # still unlocked
     t[0] += 21 * 60
     assert setup.client.get("/").status_code == 302  # idle lock still works
+
+
+def test_search_box_only_shown_when_there_are_entries(setup):
+    assert b'id="entry-search"' not in setup.client.get("/").data
+    post(setup.client, "/entries", text="Slept badly again")
+    page = setup.client.get("/").data
+    assert b'id="entry-search"' in page
+    assert b"search.js" in page
+
+
+def test_search_script_is_served_with_strict_csp(setup):
+    r = setup.client.get("/static/search.js")
+    assert r.status_code == 200
+    # The page only allows scripts from itself, so no inline script can sneak in.
+    assert "script-src 'self'" in setup.client.get("/").headers["Content-Security-Policy"]
